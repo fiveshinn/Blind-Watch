@@ -235,6 +235,62 @@ function discover() {
         <button class="secondary" onclick="discover()">
           SHUFFLE AGAIN
         </button>
+<!-- BLIND WATCH 0.3 - PLAYBACK TEST -->
+
+<section style="text-align:center; padding:30px 20px;">
+
+  <span class="label">MYSTERY GAME — BW-001</span>
+
+  <p>No expectations. Just experience the game.</p>
+
+  <button id="watchGame" onclick="loadGame()">
+    WATCH GAME
+  </button>
+
+  <div id="player" style="
+    width:100%;
+    max-width:960px;
+    margin:25px auto;
+  "></div>
+
+  <p id="playbackStatus" class="preview">
+    CONTROLLED PLAYBACK TEST
+  </p>
+
+</section>
+
+<script>
+function loadGame() {
+  const player = document.getElementById("player");
+
+  const iframe = document.createElement("iframe");
+
+  iframe.src =
+    "https://www.youtube.com/embed/I33o9UnUe1A?rel=0";
+
+  iframe.style.width = "100%";
+  iframe.style.aspectRatio = "16 / 9";
+  iframe.style.border = "0";
+
+  iframe.title = "Blind Watch Mystery Game";
+
+  iframe.referrerPolicy =
+    "strict-origin-when-cross-origin";
+
+  iframe.allow =
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+  iframe.allowFullscreen = true;
+
+  player.replaceChildren(iframe);
+
+  document.getElementById("watchGame").style.display =
+    "none";
+
+  document.getElementById("playbackStatus").textContent =
+    "BW-001 — PLAYER LOADED. PLAYBACK UNVERIFIED.";
+}
+</script>
 
         <div class="preview">
           FICTIONAL PREVIEW — NO GAME CONNECTED
