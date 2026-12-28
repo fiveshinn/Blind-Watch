@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Watch</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090909;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 28px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+main {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  background: radial-gradient(
+    ellipse at center, #302018, #090909 70%
+  );
+}
+.label {
+  color: #e99a55;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+h1 {
+  font-size: clamp(48px, 10vw, 100px);
+  line-height: 0.95;
+  margin: 24px 0;
+}
+p {
+  color: #aaaaaa;
+  line-height: 1.6;
+}
+button {
+  background: #e99a55;
+  color: #090909;
+  border: none;
+  padding: 18px 36px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 25px;
+}
+#game {
+  max-width: 500px;
+  margin-top: 30px;
+}
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>BLIND WATCH.</header>
+
+<main>
+  <span class="label">PURE MYSTERY MODE</span>
+
+  <h1>WATCH.<br>WITHOUT<br>KNOWING.</h1>
+
+  <p>No matchups. No scores. No spoilers.<br>
+  Just basketball.</p>
+
+  <button onclick="discover()">
+    BLIND WATCH
+  </button>
+
+  <div id="game" aria-live="polite"></div>
+</main>
+
+<footer>
+  BLIND WATCH — PROTOTYPE 01
+</footer>
+
+<script>
+const mysteries = [
+  "A battle of momentum. Every possession matters.",
+  "Two teams. One court. An unwritten story.",
+  "The pressure builds. Nothing is guaranteed."
+];
+
+function discover() {
+  const mystery = mysteries[
+    Math.floor(Math.random() * mysteries.length)
+  ];
+
+  document.getElementById("game").textContent =
+    mystery + " — Preview only.";
+}
+</script>
+
+</body>
+</html>
