@@ -235,6 +235,21 @@ function discover() {
         <button class="secondary" onclick="discover()">
           SHUFFLE AGAIN
         </button>
+
+
+        <div class="preview">
+          FICTIONAL PREVIEW — NO GAME CONNECTED
+        </div>
+      </div>
+    `;
+
+    button.textContent = "BLIND WATCH";
+    button.disabled = false;
+    busy = false;
+
+  }, 850);
+}
+</script>
 <!-- BLIND WATCH 0.3 - PLAYBACK TEST -->
 
 <section style="text-align:center; padding:30px 20px;">
@@ -289,20 +304,6 @@ function loadGame() {
 
   document.getElementById("playbackStatus").textContent =
     "BW-001 — PLAYER LOADED. PLAYBACK UNVERIFIED.";
-}
-</script>
-
-        <div class="preview">
-          FICTIONAL PREVIEW — NO GAME CONNECTED
-        </div>
-      </div>
-    `;
-
-    button.textContent = "BLIND WATCH";
-    button.disabled = false;
-    busy = false;
-
-  }, 850);
 }
 </script>
 
