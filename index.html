@@ -1,39 +1,226 @@
-<!-- BLIND WATCH 0.3 - PLAYBACK TEST -->
 
-<section style="text-align:center; padding:30px 20px;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Watch</title>
 
-  <span class="label">MYSTERY GAME — BW-001</span>
+<style>
+* { box-sizing: border-box; }
 
-  <p>No expectations. Just experience the game.</p>
+body {
+  margin: 0;
+  background: #090909;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
 
-  <button id="watchGame" onclick="loadGame()">
-    WATCH GAME
+header {
+  padding: 28px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+main {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  background: radial-gradient(ellipse at center, #302018, #090909 70%);
+}
+
+.label {
+  color: #e99a55;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: clamp(48px, 10vw, 100px);
+  line-height: .95;
+  margin: 24px 0;
+}
+
+p {
+  color: #aaaaaa;
+  line-height: 1.6;
+}
+
+button {
+  background: #e99a55;
+  color: #090909;
+  border: none;
+  padding: 18px 36px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+button:hover {
+  background: #ffc18b;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+#game {
+  width: 100%;
+  max-width: 960px;
+  margin-top: 35px;
+}
+
+.mystery-card {
+  border: 1px solid #48382c;
+  background: #111111;
+  padding: 30px 20px;
+  animation: reveal .9s ease forwards;
+}
+
+.cue {
+  display: inline-block;
+  border: 1px solid #555;
+  padding: 8px 12px;
+  margin: 5px;
+  color: #cccccc;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.preview {
+  font-size: 11px;
+  color: #999;
+  margin-top: 24px;
+}
+
+#player iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 0;
+  margin-top: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #777;
+  font-size: 12px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>BLIND WATCH.</header>
+
+<main>
+  <span class="label">PURE MYSTERY MODE</span>
+
+  <h1>WATCH.<br>WITHOUT<br>KNOWING.</h1>
+
+  <p>No matchups. No scores. Just basketball.</p>
+
+  <button id="discoverButton" onclick="discover()">
+    BLIND WATCH
   </button>
 
-  <div id="player" style="
-    width:100%;
-    max-width:960px;
-    margin:25px auto;
-  "></div>
+  <div id="game" aria-live="polite"></div>
+</main>
 
-  <p id="playbackStatus" class="preview">
-    CONTROLLED PLAYBACK TEST
-  </p>
-
-</section>
+<footer>BLIND WATCH — PROTOTYPE 0.4</footer>
 
 <script>
-function loadGame() {
-  const player = document.getElementById("player");
+const games = [
+  {
+    id: "BW-001",
+    videoId: "I33o9UnUe1A",
+    era: "Mystery Era",
+    description: "No expectations. Just experience the game."
+  }
+];
 
+let selectedGame = null;
+let busy = false;
+
+function discover() {
+  if (busy) return;
+
+  busy = true;
+
+  const game = document.getElementById("game");
+  const button = document.getElementById("discoverButton");
+
+  button.disabled = true;
+  button.textContent = "SEARCHING...";
+  game.textContent = "Finding your mystery experience...";
+
+  selectedGame = games[0];
+
+  setTimeout(() => {
+    game.innerHTML = `
+      <div class="mystery-card">
+        <span class="label">MYSTERY EXPERIENCE</span>
+        <h2>THE UNKNOWN</h2>
+        <span class="cue">${selectedGame.era}</span>
+        <p>${selectedGame.description}</p>
+
+        <button id="watchGame" onclick="loadGame()">
+          WATCH GAME
+        </button>
+
+        <div id="player"></div>
+
+        <p id="playbackStatus" class="preview">
+          GAME SELECTED — ${selectedGame.id}
+        </p>
+
+        <p class="preview">
+          YouTube may reveal video titles when loading or pausing.
+        </p>
+      </div>
+    `;
+
+    button.textContent = "BLIND WATCH";
+    button.disabled = false;
+    busy = false;
+  }, 850);
+}
+
+function loadGame() {
+  if (!selectedGame) return;
+
+  const player = document.getElementById("player");
   const iframe = document.createElement("iframe");
 
   iframe.src =
-    "https://www.youtube.com/embed/I33o9UnUe1A?rel=0";
-
-  iframe.style.width = "100%";
-  iframe.style.aspectRatio = "16 / 9";
-  iframe.style.border = "0";
+    "https://www.youtube.com/embed/" +
+    selectedGame.videoId +
+    "?autoplay=1&rel=0&playsinline=1";
 
   iframe.title = "Blind Watch Mystery Game";
 
@@ -47,10 +234,17 @@ function loadGame() {
 
   player.replaceChildren(iframe);
 
-  document.getElementById("watchGame").style.display =
-    "none";
+  document.getElementById("watchGame").hidden = true;
 
   document.getElementById("playbackStatus").textContent =
-    "BW-001 — PLAYER LOADED. PLAYBACK UNVERIFIED.";
+    "If playback does not start automatically, press play.";
+
+  player.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 </script>
+
+</body>
+</html>
